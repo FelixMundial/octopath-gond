@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="ExampleClass" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Minimal GDExtension example used by the example scene.
+	</brief_description>
+	<description>
+		Minimal GDExtension example used by the example scene.
+	</description>
+	<tutorials>
+	</tutorials>
+	<methods>
+		<method name="print_type" qualifiers="const">
+			<return type="void" />
+			<param index="0" name="variant" type="Variant" />
+			<description>
+				Prints the Godot Variant type identifier of the supplied value.
+			</description>
+		</method>
+	</methods>
+</class>

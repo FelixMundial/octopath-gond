@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="TextureAtlas" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>Shared image and cell grid for atlas finishes.</brief_description>
+	<members>
+		<member name="grid_size" type="Vector2i" setter="set_grid_size" getter="get_grid_size">
+			Positive column and row counts that divide the image into square cells.
+		</member>
+		<member name="texture" type="Texture2D" setter="set_texture" getter="get_texture">
+			Texture with readable, uncompressed image data.
+		</member>
+	</members>
+</class>

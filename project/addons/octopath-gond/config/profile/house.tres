@@ -1,0 +1,6 @@
+[gd_resource type="BuildingProfile" format=3 uid="uid://ca461iaaq66gj"]
+
+[ext_resource type="BuildingStyle" path="res://addons/octopath-gond/config/styles/western_house_01.tres" id="1_style"]
+
+[resource]
+style = ExtResource("1_style")

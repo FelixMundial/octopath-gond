@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="BuildingPalette" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Assigns reusable finishes to building surface roles.
+	</brief_description>
+	<description>
+		Assigns reusable finishes to building surface roles.
+	</description>
+	<members>
+		<member name="door_panel" type="SurfaceFinish" setter="set_door_panel" getter="get_door_panel">
+			Door panel finish. An unassigned role uses its default finish.
+		</member>
+		<member name="bottom_wall" type="SurfaceFinish" setter="set_bottom_wall" getter="get_bottom_wall">
+			Tile for the exterior lower wall. A square cell or a rectangular crop can be used. The visible alpha rows and texture width determine the course height at square texel scale. Leave the finish unset to use the exterior wall finish down to the base.
+		</member>
+		<member name="exterior_wall" type="SurfaceFinish" setter="set_exterior_wall" getter="get_exterior_wall">
+			Exterior wall finish. An unassigned role uses its default finish.
+		</member>
+		<member name="floor_finish" type="SurfaceFinish" setter="set_floor_finish" getter="get_floor_finish">
+			Floor surface finish. An unassigned role uses its default finish.
+		</member>
+		<member name="foundation" type="SurfaceFinish" setter="set_foundation" getter="get_foundation">
+			Foundation finish. An unassigned role uses its default finish.
+		</member>
+		<member name="opening_parts" type="SurfaceFinish" setter="set_opening_parts" getter="get_opening_parts">
+			Opening parts finish. An unassigned role uses its default finish.
+		</member>
+		<member name="roof_covering" type="SurfaceFinish" setter="set_roof_covering" getter="get_roof_covering">
+			Roof covering finish. An unassigned role uses its default finish.
+		</member>
+		<member name="roof_eave_strip" type="SurfaceFinish" setter="set_roof_eave_strip" getter="get_roof_eave_strip">
+			Optional textured strip on the upward-facing roof slopes along the eaves. The texture repeats along the eave and is mapped once from the covering seam to the edge. Leave it unset to use continuous roof covering.
+		</member>
+		<member name="roof_edge" type="SurfaceFinish" setter="set_roof_edge" getter="get_roof_edge">
+			Finish for the eave and rake perimeter. An unset assignment inherits the effective Roof Lining finish.
+		</member>
+		<member name="roof_lining" type="SurfaceFinish" setter="set_roof_lining" getter="get_roof_lining">
+			Roof lining finish. An unassigned role uses its default finish.
+		</member>
+		<member name="shutter_edge" type="SurfaceFinish" setter="set_shutter_edge" getter="get_shutter_edge">
+			Shutter edge finish. An unassigned role uses its default finish.
+		</member>
+		<member name="shutter_right_face" type="SurfaceFinish" setter="set_shutter_right_face" getter="get_shutter_right_face">
+			Optional right shutter face finish. Uses the regular shutter face finish when unset.
+		</member>
+		<member name="shutter_face" type="SurfaceFinish" setter="set_shutter_face" getter="get_shutter_face">
+			Shutter face finish. An unassigned role uses its default finish.
+		</member>
+		<member name="window_panel" type="SurfaceFinish" setter="set_window_panel" getter="get_window_panel">
+			Window panel finish. An unassigned role uses its default finish.
+		</member>
+		<member name="facade_timber" type="SurfaceFinish" setter="set_facade_timber" getter="get_facade_timber">
+			Finish for the horizontal façade timber rails.
+		</member>
+		<member name="corner_post" type="SurfaceFinish" setter="set_corner_post" getter="get_corner_post">
+			Finish for corner post shafts.
+		</member>
+		<member name="corner_post_base" type="SurfaceFinish" setter="set_corner_post_base" getter="get_corner_post_base">
+			Finish for separate corner post bases.
+		</member>
+	</members>
+</class>

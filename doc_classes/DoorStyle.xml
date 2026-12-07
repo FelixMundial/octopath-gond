@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="DoorStyle" inherits="OpeningStyle" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>Door dimensions and threshold settings.</brief_description>
+	<members>
+		<member name="threshold_enabled" type="bool" setter="set_threshold_enabled" getter="get_threshold_enabled">
+			Returns whether to build a door threshold.
+		</member>
+		<member name="threshold_center_z" type="float" setter="set_threshold_center_z" getter="get_threshold_center_z">
+			Returns the threshold center depth relative to the facade exterior.
+		</member>
+		<member name="threshold_depth" type="float" setter="set_threshold_depth" getter="get_threshold_depth">
+			Returns the threshold block depth.
+		</member>
+		<member name="threshold_height" type="float" setter="set_threshold_height" getter="get_threshold_height">
+			Returns the threshold block height.
+		</member>
+		<member name="threshold_width_allowance" type="float" setter="set_threshold_width_allowance" getter="get_threshold_width_allowance">
+			Returns the total extra threshold width split across both ends.
+		</member>
+	</members>
+</class>

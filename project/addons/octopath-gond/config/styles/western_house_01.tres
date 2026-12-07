@@ -1,0 +1,102 @@
+[gd_resource type="BuildingStyle" format=3 uid="uid://dr8o68vy6yhvi"]
+
+[ext_resource type="SurfaceFinish" uid="uid://nfd627oa0vo5" path="res://addons/octopath-gond/config/finishes/ground.tres" id="ground"]
+[ext_resource type="Texture2D" uid="uid://cmqueqmaeab4t" path="res://addons/octopath-gond/assets/textures/western_house_01.png" id="house"]
+[ext_resource type="SurfaceFinish" path="res://addons/octopath-gond/config/finishes/stone_asphalt.tres" id="stone_asphalt"]
+[ext_resource type="SurfaceFinish" path="res://addons/octopath-gond/config/finishes/wood.tres" id="wood"]
+
+[sub_resource type="DoorStyle" id="door"]
+
+[sub_resource type="TextureAtlas" id="layout_house"]
+texture = ExtResource("house")
+
+[sub_resource type="SurfaceFinish" id="bottom_wall"]
+atlas_source = SubResource("layout_house")
+cell = 5
+
+[sub_resource type="SurfaceFinish" id="door_panel"]
+atlas_source = SubResource("layout_house")
+cell = 8
+region = Rect2i(0, 0, 32, 58)
+repeat = false
+
+[sub_resource type="SurfaceFinish" id="exterior_wall"]
+atlas_source = SubResource("layout_house")
+cell = 1
+
+[sub_resource type="SurfaceFinish" id="roof_covering"]
+atlas_source = SubResource("layout_house")
+
+[sub_resource type="SurfaceFinish" id="roof_eave_strip"]
+atlas_source = SubResource("layout_house")
+cell = 4
+region = Rect2i(0, 0, 64, 46)
+
+[sub_resource type="SurfaceFinish" id="roof_lining"]
+atlas_source = SubResource("layout_house")
+cell = 4
+region = Rect2i(0, 32, 64, 14)
+
+[sub_resource type="SurfaceFinish" id="shutter_edge"]
+atlas_source = SubResource("layout_house")
+cell = 14
+region = Rect2i(18, 14, 4, 10)
+
+[sub_resource type="SurfaceFinish" id="shutter_face"]
+atlas_source = SubResource("layout_house")
+cell = 14
+region = Rect2i(0, 0, 22, 36)
+repeat = false
+
+[sub_resource type="SurfaceFinish" id="shutter_right_face"]
+atlas_source = SubResource("layout_house")
+cell = 14
+region = Rect2i(22, 0, 22, 36)
+repeat = false
+
+[sub_resource type="BuildingPalette" id="palette"]
+foundation = ExtResource("stone_asphalt")
+floor_finish = ExtResource("ground")
+exterior_wall = SubResource("exterior_wall")
+bottom_wall = SubResource("bottom_wall")
+facade_timber = ExtResource("wood")
+corner_post = ExtResource("wood")
+corner_post_base = ExtResource("stone_asphalt")
+roof_covering = SubResource("roof_covering")
+roof_lining = SubResource("roof_lining")
+roof_eave_strip = SubResource("roof_eave_strip")
+door_panel = SubResource("door_panel")
+opening_parts = ExtResource("wood")
+shutter_face = SubResource("shutter_face")
+shutter_right_face = SubResource("shutter_right_face")
+shutter_edge = SubResource("shutter_edge")
+
+[sub_resource type="WindowStyle" id="window"]
+vertical_bars = 1
+horizontal_bars = 2
+has_shutter_hinge_brackets = true
+shutter_hinge_bracket_size = Vector3(0.05, 0.06, 0.06)
+has_panel = false
+
+[sub_resource type="FacadeStyle" id="facade"]
+timber_lower_rail_enabled = true
+corner_post_enabled = true
+corner_post_projection = 0.0
+door = SubResource("door")
+window = SubResource("window")
+windows_per_wall = 1
+
+[sub_resource type="RoofStyle" id="roof"]
+edge_rounded = true
+
+[sub_resource type="FoundationStyle" id="foundation"]
+
+[sub_resource type="FloorStyle" id="floor"]
+
+[resource]
+display_name = "Western House 01"
+roof = SubResource("roof")
+foundation = SubResource("foundation")
+floor = SubResource("floor")
+facade = SubResource("facade")
+palette = SubResource("palette")

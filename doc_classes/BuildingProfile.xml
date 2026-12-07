@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="BuildingProfile" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		A building recipe containing the footprint and shared style.
+	</brief_description>
+	<description>
+		A building recipe containing the footprint and shared style.
+	</description>
+	<methods>
+		<method name="get_generation_limits" qualifiers="static">
+			<return type="Dictionary" />
+			<description>
+				Returns width, depth, wall_height, and roof_pitch limits as [Vector2] (minimum, maximum) pairs. Roof pitch is measured in degrees.
+			</description>
+		</method>
+	</methods>
+	<members>
+		<member name="footprint_size" type="Vector2" setter="set_footprint_size" getter="get_footprint_size">
+			Returns the footprint width and depth (x is width and y is depth).
+		</member>
+		<member name="style" type="BuildingStyle" setter="set_style" getter="get_style">
+			Returns the building style resource.
+		</member>
+	</members>
+</class>

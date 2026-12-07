@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FacadeStyle" inherits="Resource">
+	<brief_description>
+		Reusable façade geometry and opening layout.
+	</brief_description>
+	<members>
+		<member name="wall_thickness" type="float" setter="set_wall_thickness" getter="get_wall_thickness">
+			Returns the wall thickness.
+		</member>
+		<member name="timber_enabled" type="bool" setter="set_timber_enabled" getter="get_timber_enabled">
+			Enables the upper rail and permits the optional lower rail. The upper rail height can be set explicitly or aligned to the wall top.
+		</member>
+		<member name="timber_lower_rail_enabled" type="bool" setter="set_timber_lower_rail_enabled" getter="get_timber_lower_rail_enabled">
+			Adds the lower rail when façade timbers are enabled.
+		</member>
+		<member name="timber_upper_rail_height" type="float" setter="set_timber_upper_rail_height" getter="get_timber_upper_rail_height">
+			Upper rail center height above the floor in world units. Use -1 to align the rail’s top edge with the wall top.
+		</member>
+		<member name="timber_lower_rail_height" type="float" setter="set_timber_lower_rail_height" getter="get_timber_lower_rail_height">
+			Lower rail center height above the floor in world units. Defaults to 0.50.
+		</member>
+		<member name="timber_rail_width" type="float" setter="set_timber_rail_width" getter="get_timber_rail_width">
+			Vertical width of each rail, in world units.
+		</member>
+		<member name="timber_projection" type="float" setter="set_timber_projection" getter="get_timber_projection">
+			Projection outward from the exterior wall, in world units.
+		</member>
+		<member name="corner_post_enabled" type="bool" setter="set_corner_post_enabled" getter="get_corner_post_enabled" default="false">
+			Enables a post at each exterior façade corner.
+		</member>
+		<member name="corner_post_shape" type="int" setter="set_corner_post_shape" getter="get_corner_post_shape" default="0">
+			Shape of the shaft. Rectangular is 0 and Cylindrical is 1.
+		</member>
+		<member name="corner_post_size" type="Vector2" setter="set_corner_post_size" getter="get_corner_post_size" default="Vector2(0.2, 0.2)">
+			Rectangular shaft width and depth in metres along the building axes.
+		</member>
+		<member name="corner_post_diameter" type="float" setter="set_corner_post_diameter" getter="get_corner_post_diameter" default="0.2">
+			Diameter of a cylindrical shaft in metres.
+		</member>
+		<member name="corner_post_projection" type="float" setter="set_corner_post_projection" getter="get_corner_post_projection" default="-1.0">
+			Projection beyond both exterior wall planes in metres. Zero aligns the outermost points with the wall faces. Automatic placement (-1) uses zero for rectangular shafts and half the diameter for cylindrical shafts. Positive values may extend up to half the smaller shaft dimension.
+		</member>
+		<member name="corner_post_base_enabled" type="bool" setter="set_corner_post_base_enabled" getter="get_corner_post_base_enabled" default="false">
+			Enables a separate base under each shaft.
+		</member>
+		<member name="corner_post_base_shape" type="int" setter="set_corner_post_base_shape" getter="get_corner_post_base_shape" default="0">
+			Shape of the base, independent of the shaft shape. Rectangular is 0 and Cylindrical is 1.
+		</member>
+		<member name="corner_post_base_size" type="Vector2" setter="set_corner_post_base_size" getter="get_corner_post_base_size" default="Vector2(0.26, 0.26)">
+			Rectangular base width and depth in metres.
+		</member>
+		<member name="corner_post_base_diameter" type="float" setter="set_corner_post_base_diameter" getter="get_corner_post_base_diameter" default="0.26">
+			Diameter of a cylindrical base in metres.
+		</member>
+		<member name="corner_post_base_height" type="float" setter="set_corner_post_base_height" getter="get_corner_post_base_height" default="0.15">
+			Height of the base above the top of the foundation in metres.
+		</member>
+		<member name="wall_height" type="float" setter="set_wall_height" getter="get_wall_height" default="2.5">
+			Exterior wall height above the floor.
+		</member>
+		<member name="door" type="DoorStyle" setter="set_door" getter="get_door">
+			Returns the door opening style. When unset, generation uses a default [DoorStyle].
+		</member>
+		<member name="window" type="WindowStyle" setter="set_window" getter="get_window">
+			Returns the window opening style. When unset, generation uses a default [WindowStyle].
+		</member>
+		<member name="door_window_clearance" type="float" setter="set_door_window_clearance" getter="get_door_window_clearance">
+			Clearance must be finite and non-negative when windows flank a fitted entrance.
+		</member>
+		<member name="entrance_flanking_window_count" type="int" setter="set_entrance_flanking_window_count" getter="get_entrance_flanking_window_count">
+			Each side of a fitted entrance accepts 0 to 128 windows. This count is ignored when the entrance does not fit.
+		</member>
+		<member name="facade_corner_margin" type="float" setter="set_facade_corner_margin" getter="get_facade_corner_margin">
+			Minimum horizontal clearance from each façade corner to a door or window opening. Corner posts may increase the clearance during generation.
+		</member>
+		<member name="window_bay_side_margin" type="float" setter="set_window_bay_side_margin" getter="get_window_bay_side_margin">
+			Each side margin must be finite and non-negative when windows are requested.
+		</member>
+		<member name="windows_per_wall" type="int" setter="set_windows_per_wall" getter="get_windows_per_wall">
+			Regular facades and the entrance fallback accept 0 to 256 windows.
+		</member>
+	</members>
+</class>

@@ -1,0 +1,8 @@
+[gd_resource type="SurfaceFinish" format=3 uid="uid://b6jfi1trmfqwo"]
+
+[ext_resource type="TextureAtlas" path="res://addons/octopath-gond/config/atlases/basic_materials_01.tres" id="atlas"]
+
+[resource]
+atlas_source = ExtResource("atlas")
+fallback_color = Color(0.78431374, 0.5568628, 0.34117648, 1)
+resource_name = "Wood"

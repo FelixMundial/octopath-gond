@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="OpeningStyle" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Common settings inherited by DoorStyle and WindowStyle.
+	</brief_description>
+	<description>
+		Common settings inherited by DoorStyle and WindowStyle.
+	</description>
+	<members>
+		<member name="board_depth" type="float" setter="set_board_depth" getter="get_board_depth">
+			Returns the board depth.
+		</member>
+		<member name="board_end" type="Vector2" setter="set_board_end" getter="get_board_end">
+			Returns the board end fastening point in normalized opening coordinates.
+		</member>
+		<member name="board_end_overhang" type="float" setter="set_board_end_overhang" getter="get_board_end_overhang">
+			Returns the board overhang beyond the end point.
+		</member>
+		<member name="board_start" type="Vector2" setter="set_board_start" getter="get_board_start">
+			Returns the board start fastening point in normalized opening coordinates.
+		</member>
+		<member name="board_start_overhang" type="float" setter="set_board_start_overhang" getter="get_board_start_overhang">
+			Returns the board overhang beyond the start point.
+		</member>
+		<member name="board_width" type="float" setter="set_board_width" getter="get_board_width">
+			Returns the board width.
+		</member>
+		<member name="bottom_elevation" type="float" setter="set_bottom_elevation" getter="get_bottom_elevation">
+			Returns the cutout bottom elevation relative to the facade base.
+		</member>
+		<member name="has_panel" type="bool" setter="set_has_panel" getter="get_has_panel">
+			Controls whether framed openings emit a solid panel. Frame, lattice, and shutter settings still apply.
+		</member>
+		<member name="draw_mode" type="int" setter="set_draw_mode" getter="get_draw_mode">
+			Returns the opening draw mode.
+		</member>
+		<member name="frame_back_z" type="float" setter="set_frame_back_z" getter="get_frame_back_z">
+			Returns the frame back depth relative to the facade exterior.
+		</member>
+		<member name="frame_front_z" type="float" setter="set_frame_front_z" getter="get_frame_front_z">
+			Returns the frame front depth relative to the facade exterior.
+		</member>
+		<member name="frame_uv_mode" type="int" setter="set_frame_uv_mode" getter="get_frame_uv_mode">
+			Returns the frame UV projection mode.
+		</member>
+		<member name="frame_width" type="float" setter="set_frame_width" getter="get_frame_width">
+			Returns the frame width.
+		</member>
+		<member name="has_inset_z" type="bool" setter="set_has_inset_z" getter="get_has_inset_z">
+			Enables the stored inset for painted openings and framed openings with a panel. A framed opening without a panel preserves the stored depth and ignores it during generation.
+		</member>
+		<member name="height" type="float" setter="set_height" getter="get_height">
+			Returns the opening height.
+		</member>
+		<member name="inset_z" type="float" setter="set_inset_z" getter="get_inset_z">
+			Returns the stored panel inset depth relative to the facade exterior.
+		</member>
+		<member name="board_enabled" type="bool" setter="set_board_enabled" getter="get_board_enabled">
+			Returns whether the opening has a board.
+		</member>
+		<member name="min_wall_above" type="float" setter="set_min_wall_above" getter="get_min_wall_above">
+			Returns the minimum wall above the opening.
+		</member>
+		<member name="opening_failure_policy" type="int" setter="set_opening_failure_policy" getter="get_opening_failure_policy">
+			Returns the opening failure policy.
+		</member>
+		<member name="preferred_width" type="float" setter="set_preferred_width" getter="get_preferred_width">
+			Returns the preferred opening width.
+		</member>
+	</members>
+</class>

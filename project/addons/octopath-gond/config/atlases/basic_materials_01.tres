@@ -1,0 +1,8 @@
+[gd_resource type="TextureAtlas" format=3]
+
+[ext_resource type="Texture2D" uid="uid://d20jkpvkfmynn" path="res://addons/octopath-gond/assets/textures/basic_materials_01.png" id="materials"]
+
+[resource]
+resource_name = "Basic Materials 01"
+texture = ExtResource("materials")
+grid_size = Vector2i(2, 2)

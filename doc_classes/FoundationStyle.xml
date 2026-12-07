@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FoundationStyle" inherits="Resource">
+	<brief_description>
+		Reusable foundation slab geometry settings.
+	</brief_description>
+	<members>
+		<member name="height" type="float" setter="set_height" getter="get_height" default="0.10">
+			Vertical size of the foundation slab in metres.
+		</member>
+	</members>
+</class>

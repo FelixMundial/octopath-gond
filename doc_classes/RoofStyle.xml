@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="RoofStyle" inherits="Resource">
+	<brief_description>
+		Reusable roof geometry and pitch.
+	</brief_description>
+	<members>
+		<member name="pitch" type="float" setter="set_pitch" getter="get_pitch">
+			Roof pitch in degrees.
+		</member>
+		<member name="eave_overhang" type="float" setter="set_eave_overhang" getter="get_eave_overhang">
+			The horizontal roof extension beyond each eave-side wall. Must be finite and non-negative and produce a usable roof span. Zero aligns the eaves with the footprint.
+		</member>
+		<member name="rake_overhang" type="float" setter="set_rake_overhang" getter="get_rake_overhang">
+			The horizontal roof extension beyond each gable-end wall. Must be finite and non-negative and produce a usable roof span. Zero aligns the rake edges with the footprint.
+		</member>
+		<member name="thickness" type="float" setter="set_thickness" getter="get_thickness">
+			Vertical thickness of the roof shell in metres.
+		</member>
+		<member name="edge_rounded" type="bool" setter="set_edge_rounded" getter="get_edge_rounded" default="false">
+			Rounds the roof shell at the eaves and rakes, within the configured overhangs.
+		</member>
+		<member name="edge_automatic_radius" type="bool" setter="set_edge_automatic_radius" getter="get_edge_automatic_radius" default="true">
+			Uses the largest rounded edge radius permitted by the shell thickness and both overhangs.
+		</member>
+		<member name="edge_radius" type="float" setter="set_edge_radius" getter="get_edge_radius" default="0.1">
+			Requested radius in metres when automatic sizing is disabled. The effective radius is capped by the shell thickness and both overhangs. Zero gives a flat edge.
+		</member>
+	</members>
+</class>

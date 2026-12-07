@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="BuildingStyle" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Reusable building geometry, opening styles, and material palette settings.
+	</brief_description>
+	<description>
+		Reusable building geometry, opening styles, and material palette settings.
+	</description>
+	<members>
+		<member name="display_name" type="String" setter="set_display_name" getter="get_display_name">
+			Returns the style display name.
+		</member>
+		<member name="palette" type="BuildingPalette" setter="set_palette" getter="get_palette">
+			Returns the surface finish palette.
+		</member>
+		<member name="facade" type="FacadeStyle" setter="set_facade" getter="get_facade">
+			Reusable façade geometry and openings. Omit to use default façade settings.
+		</member>
+		<member name="roof" type="RoofStyle" setter="set_roof" getter="get_roof">
+			Reusable roof geometry and pitch. Omit to use default roof settings.
+		</member>
+		<member name="foundation" type="FoundationStyle" setter="set_foundation" getter="get_foundation">
+			Reusable foundation geometry. Omit to use the default foundation height.
+		</member>
+		<member name="floor" type="FloorStyle" setter="set_floor" getter="get_floor">
+			Reusable floor geometry. Omit to use the default slab thickness.
+		</member>
+	</members>
+</class>

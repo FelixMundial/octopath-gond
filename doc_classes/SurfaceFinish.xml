@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="SurfaceFinish" inherits="Resource" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Reusable atlas selection and material settings for a surface finish.
+	</brief_description>
+	<description>
+		Reusable atlas selection and material settings for a surface finish.
+	</description>
+	<members>
+		<member name="atlas_source" type="TextureAtlas" setter="set_atlas_source" getter="get_atlas_source">
+			Shared texture and grid used when extracting this finish. Leave unassigned to use [member fallback_color] without a warning. An assigned atlas without a readable texture produces a warning and uses the fallback color.
+		</member>
+		<member name="region" type="Rect2i" setter="set_region" getter="get_region">
+			Optional cell-relative pixel rectangle. The zero rectangle selects the whole cell. An explicit region keeps its native pixel dimensions.
+		</member>
+		<member name="cell" type="int" setter="set_cell" getter="get_cell">
+			Zero-based row-major index in the selected atlas grid.
+		</member>
+		<member name="fallback_color" type="Color" setter="set_fallback_color" getter="get_fallback_color">
+			Returns the fallback color used when no atlas tile is available.
+		</member>
+		<member name="repeat" type="bool" setter="set_repeat" getter="get_repeat">
+			Returns whether texture sampling repeats.
+		</member>
+		<member name="roughness" type="float" setter="set_roughness" getter="get_roughness">
+			Returns the material roughness. Non-finite values or values outside 0–1 are rejected.
+		</member>
+		<member name="texture_filter" type="int" setter="set_texture_filter" getter="get_texture_filter">
+			Returns the Godot BaseMaterial3D texture filter value. Values outside the supported filter enum are rejected.
+		</member>
+	</members>
+</class>

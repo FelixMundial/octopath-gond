@@ -1,0 +1,495 @@
+[gd_scene format=3 uid="uid://dnru22eihbrf6"]
+
+[ext_resource type="Script" uid="uid://crv82p58fkav2" path="res://addons/octopath-gond/editor/generator_dock.gd" id="1_dock"]
+[ext_resource type="Script" uid="uid://ngijthu75ohw" path="res://addons/octopath-gond/editor/configuration_panel.gd" id="2_configuration_panel"]
+[ext_resource type="Script" uid="uid://q1nlhvop02oc" path="res://addons/octopath-gond/editor/view_mode_button.gd" id="3_view_mode"]
+[ext_resource type="Script" uid="uid://38mo2cu7gcm0" path="res://addons/octopath-gond/editor/preview_panel.gd" id="4_preview"]
+[ext_resource type="Script" uid="uid://d3jcuan3tqxvh" path="res://addons/octopath-gond/editor/preview_input.gd" id="5_preview_input"]
+[ext_resource type="Script" uid="uid://bcdl6p8ltcme0" path="res://addons/octopath-gond/editor/profile_controls.gd" id="6_profile"]
+[ext_resource type="Script" uid="uid://ct2mwhqwwp0i3" path="res://addons/octopath-gond/editor/preview_camera.gd" id="7_camera"]
+
+[sub_resource type="DPITexture" id="DPITexture_aujqr"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".75\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_klx7s"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\"/></svg>
+"
+
+[sub_resource type="DPITexture" id="DPITexture_136d6"]
+_source = "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"16\" height=\"16\"><circle cx=\"8\" cy=\"8\" r=\"7\" fill=\"#fefefe\" fill-opacity=\".37\"/></svg>
+"
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ymk2g"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(0.1, 0.1, 0.1, 0.6)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_foqji"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.4)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_f7oh3"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+bg_color = Color(1, 1, 1, 0.75)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+corner_detail = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_generate_normal"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_generate_pressed"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_generate_hover"]
+bg_color = Color(0, 1, 0, 0.78431374)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s16tb"]
+content_margin_left = 6.0
+content_margin_top = 4.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+bg_color = Color(0.18, 0.25, 0.29, 1)
+corner_radius_top_left = 14
+corner_radius_top_right = 14
+corner_radius_bottom_right = 14
+corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2f2ui"]
+bg_color = Color(0.87, 0.94, 0.92, 1)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+
+[sub_resource type="Environment" id="Environment_m1kob"]
+background_mode = 1
+background_color = Color(0.23392546, 0.23392546, 0.23392543, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.9955804, 0.99558026, 0.99558026, 1)
+
+[node name="GeneratorDock" type="HBoxContainer" unique_id=890701995]
+offset_right = 604.0
+offset_bottom = 400.0
+script = ExtResource("1_dock")
+
+[node name="ConfigurationWrapper" type="ScrollContainer" parent="." unique_id=1181510937]
+layout_mode = 2
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+script = ExtResource("2_configuration_panel")
+
+[node name="ConfigurationContainer" type="VBoxContainer" parent="ConfigurationWrapper" unique_id=969790819]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(353, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="GenerationFolder" type="FoldableContainer" parent="ConfigurationWrapper/ConfigurationContainer" unique_id=402559669]
+layout_mode = 2
+title = "Parameters"
+
+[node name="GenerationWrapper" type="VBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder" unique_id=1983513662]
+layout_mode = 2
+
+[node name="ParameterContainer" type="VBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper" unique_id=1265220719]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+unique_name_in_owner = true
+script = ExtResource("6_profile")
+
+[node name="StyleContainer" type="GridContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer" unique_id=1444898382]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 2
+
+[node name="StyleLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=392260532]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "Style"
+vertical_alignment = 1
+
+[node name="Style" type="OptionButton" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=254011708]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+search_bar_enabled = true
+
+[node name="WidthLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=683162409]
+layout_mode = 2
+text = "Width"
+vertical_alignment = 1
+
+[node name="Width" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=1966853208]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 3.0
+max_value = 10.0
+step = 0.0
+custom_arrow_step = 1.0
+value = 5.0
+
+[node name="DepthLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=1908518574]
+layout_mode = 2
+text = "Depth"
+vertical_alignment = 1
+
+[node name="Depth" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/StyleContainer" unique_id=1056141623]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 3.0
+max_value = 10.0
+step = 0.0
+custom_arrow_step = 1.0
+value = 5.0
+
+[node name="PitchContainer" type="GridContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer" unique_id=1149609458]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 3
+
+[node name="PitchLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/PitchContainer" unique_id=1794260240]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "Roof Pitch"
+vertical_alignment = 1
+
+[node name="Pitch" type="HSlider" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/PitchContainer" unique_id=16482728]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("DPITexture_aujqr")
+theme_override_icons/grabber_highlight = SubResource("DPITexture_klx7s")
+theme_override_icons/grabber_disabled = SubResource("DPITexture_136d6")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ymk2g")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_foqji")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_f7oh3")
+min_value = 15.0
+max_value = 50.0
+step = 0.01
+value = 32.0
+editable = false
+
+[node name="PitchValue" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/ParameterContainer/PitchContainer" unique_id=1949183441]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+min_value = 15.0
+max_value = 50.0
+step = 0.01
+value = 32.0
+editable = false
+suffix = "°"
+
+[node name="GenerationContainer" type="VBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper" unique_id=1609672100]
+layout_mode = 2
+alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/GenerationContainer" unique_id=473678433]
+layout_mode = 2
+alignment = 1
+
+[node name="Generate" type="Button" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/GenerationContainer/HBoxContainer" unique_id=1433796389]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxFlat_generate_normal")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_generate_pressed")
+theme_override_styles/hover = SubResource("StyleBoxFlat_generate_hover")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_generate_pressed")
+text = "Generate"
+
+[node name="Place" type="Button" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/GenerationContainer/HBoxContainer" unique_id=1619359830]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Place in Scene"
+
+[node name="PlacementTooltip" type="RichTextLabel" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper/GenerationContainer" unique_id=585886392]
+unique_name_in_owner = true
+layout_mode = 2
+fit_content = true
+
+[node name="GenerationDiagnostics" type="TextEdit" parent="ConfigurationWrapper/ConfigurationContainer/GenerationFolder/GenerationWrapper" unique_id=744929244]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+editable = false
+wrap_mode = 1
+
+[node name="CameraControlsWrapper" type="FoldableContainer" parent="ConfigurationWrapper/ConfigurationContainer" unique_id=1555731862]
+layout_mode = 2
+title = "Camera Controls"
+
+[node name="CameraControlsContent" type="VBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper" unique_id=162675114]
+layout_mode = 2
+
+[node name="CameraControlsContainer" type="GridContainer" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent" unique_id=772704264]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+theme_override_constants/h_separation = 12
+columns = 3
+
+[node name="YawLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=1473244184]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "Yaw"
+vertical_alignment = 1
+
+[node name="Yaw" type="HSlider" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=1806043248]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("DPITexture_aujqr")
+theme_override_icons/grabber_highlight = SubResource("DPITexture_klx7s")
+theme_override_icons/grabber_disabled = SubResource("DPITexture_136d6")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ymk2g")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_foqji")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_f7oh3")
+min_value = -180.0
+max_value = 180.0
+value = 35.0
+
+[node name="YawValue" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=10857196]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+min_value = -180.0
+max_value = 180.0
+value = 35.0
+
+[node name="ElevationLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=472542321]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "Elevation"
+vertical_alignment = 1
+
+[node name="Elevation" type="HSlider" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=643126236]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("DPITexture_aujqr")
+theme_override_icons/grabber_highlight = SubResource("DPITexture_klx7s")
+theme_override_icons/grabber_disabled = SubResource("DPITexture_136d6")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ymk2g")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_foqji")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_f7oh3")
+min_value = -80.0
+max_value = 80.0
+value = 28.0
+
+[node name="ElevationValue" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=1960643699]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+min_value = -80.0
+max_value = 80.0
+value = 28.0
+
+[node name="ZoomLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=1985461145]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "Zoom"
+vertical_alignment = 1
+
+[node name="Zoom" type="HSlider" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=2135565318]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 18)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_icons/grabber = SubResource("DPITexture_aujqr")
+theme_override_icons/grabber_highlight = SubResource("DPITexture_klx7s")
+theme_override_icons/grabber_disabled = SubResource("DPITexture_136d6")
+theme_override_styles/slider = SubResource("StyleBoxFlat_ymk2g")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_foqji")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_f7oh3")
+min_value = 0.5
+step = 0.05
+value = 1.0
+
+[node name="ZoomValue" type="SpinBox" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=783222340]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(104, 0)
+layout_mode = 2
+min_value = 0.5
+step = 0.05
+value = 1.0
+
+[node name="ViewModeLabel" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=373045586]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(85, 0)
+layout_mode = 2
+text = "View Mode"
+vertical_alignment = 1
+
+[node name="ViewModeButton" type="CheckButton" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer" unique_id=1917098841]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(132, 35)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+accessibility_name = "Perspective view"
+theme_override_colors/button_checked_color = Color(1, 1, 1, 0)
+theme_override_colors/button_unchecked_color = Color(1, 1, 1, 0)
+script = ExtResource("3_view_mode")
+
+[node name="Panel" type="PanelContainer" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer/ViewModeButton" unique_id=982389233]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_s16tb")
+
+[node name="Contents" type="HBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer/ViewModeButton/Panel" unique_id=1351331873]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 6
+
+[node name="Thumb" type="Panel" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer/ViewModeButton/Panel/Contents" unique_id=1609195345]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(18, 18)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_2f2ui")
+
+[node name="Text" type="Label" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/CameraControlsContainer/ViewModeButton/Panel/Contents" unique_id=1022275508]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "Orthogonal"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VisibilityControls" type="VBoxContainer" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent" unique_id=709377423]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="ShowRoof" type="CheckBox" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/VisibilityControls" unique_id=289058982]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Show Roof"
+
+[node name="ShowFrontFaçade" type="CheckBox" parent="ConfigurationWrapper/ConfigurationContainer/CameraControlsWrapper/CameraControlsContent/VisibilityControls" unique_id=1977026003]
+unique_name_in_owner = true
+layout_mode = 2
+button_pressed = true
+text = "Show Front Façade"
+
+[node name="PreviewFrame" type="Control" parent="." unique_id=2092273515]
+custom_minimum_size = Vector2(300, 400)
+layout_mode = 2
+size_flags_horizontal = 3
+script = ExtResource("4_preview")
+
+[node name="PreviewContainer" type="SubViewportContainer" parent="PreviewFrame" unique_id=1694749973]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 2.0
+mouse_filter = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="PreviewFrame/PreviewContainer" unique_id=1661068509]
+unique_name_in_owner = true
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(300, 400)
+render_target_update_mode = 4
+
+[node name="Showcase" type="Node3D" parent="PreviewFrame/PreviewContainer/SubViewport" unique_id=1097483207]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="PreviewFrame/PreviewContainer/SubViewport/Showcase" unique_id=1253943462]
+environment = SubResource("Environment_m1kob")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="PreviewFrame/PreviewContainer/SubViewport/Showcase" unique_id=1470558936]
+transform = Transform3D(0.8660254, 0.35355338, -0.35355338, 0, 0.70710677, 0.70710677, 0.5, -0.6123724, 0.6123724, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="PreviewFrame/PreviewContainer/SubViewport/Showcase" unique_id=1546706760]
+unique_name_in_owner = true
+transform = Transform3D(0.81915206, -0.26927784, 0.50643796, 0, 0.88294744, 0.4694716, -0.57357645, -0.38456857, 0.72326833, 4.5579414, 4.225244, 6.509415)
+projection = 1
+current = true
+fov = 45.0
+size = 8.8
+script = ExtResource("7_camera")
+
+[node name="ModelRoot" type="Node3D" parent="PreviewFrame/PreviewContainer/SubViewport/Showcase" unique_id=1278415205]
+unique_name_in_owner = true
+
+[node name="InputLayer" type="Control" parent="PreviewFrame" unique_id=1782743111]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+script = ExtResource("5_preview_input")

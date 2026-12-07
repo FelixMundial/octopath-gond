@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="WindowStyle" inherits="OpeningStyle" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>Window dimensions, sill, lattice, and shutter settings.</brief_description>
+	<members>
+		<member name="bar_depth" type="float" setter="set_bar_depth" getter="get_bar_depth">
+			Returns the lattice bar depth.
+		</member>
+		<member name="bar_width" type="float" setter="set_bar_width" getter="get_bar_width">
+			Returns the lattice bar width.
+		</member>
+		<member name="has_shutter" type="bool" setter="set_has_shutter" getter="get_has_shutter">
+			Returns whether window shutters are requested.
+		</member>
+		<member name="sill_enabled" type="bool" setter="set_sill_enabled" getter="get_sill_enabled">
+			Returns whether to build a window sill.
+		</member>
+		<member name="horizontal_bars" type="int" setter="set_horizontal_bars" getter="get_horizontal_bars">
+			Returns the number of horizontal lattice bars.
+		</member>
+		<member name="lattice_offset_z" type="float" setter="set_lattice_offset_z" getter="get_lattice_offset_z">
+			Returns the lattice offset forward from the frame midpoint.
+		</member>
+		<member name="min_width" type="float" setter="set_min_width" getter="get_min_width">
+			Returns the minimum fitted window width.
+		</member>
+		<member name="shutter_center_gap" type="float" setter="set_shutter_center_gap" getter="get_shutter_center_gap">
+			Returns the gap between closed shutter leaves.
+		</member>
+		<member name="shutter_depth" type="float" setter="set_shutter_depth" getter="get_shutter_depth">
+			Returns the shutter leaf depth.
+		</member>
+		<member name="shutter_opening_angle" type="float" setter="set_shutter_opening_angle" getter="get_shutter_opening_angle">
+			The authored shutter angle in degrees. Generation clamps finite values to 0–180 degrees without changing this property. An active shutter requires a finite angle.
+		</member>
+		<member name="has_shutter_hinge_brackets" type="bool" setter="set_has_shutter_hinge_brackets" getter="get_has_shutter_hinge_brackets">
+			Adds two fixed hinge brackets to each shutter, centered at 30% and 70% of the leaf height. Both brackets use the top-left pixel of the leaf's face artwork as their solid color.
+		</member>
+		<member name="shutter_hinge_bracket_size" type="Vector3" setter="set_shutter_hinge_bracket_size" getter="get_shutter_hinge_bracket_size">
+			Width, height, and outward depth of each fixed bracket in world units.
+		</member>
+		<member name="shutter_wall_clearance" type="float" setter="set_shutter_wall_clearance" getter="get_shutter_wall_clearance">
+			Returns the shutter mounting clearance from the opening mounting plane.
+		</member>
+		<member name="sill_center_z" type="float" setter="set_sill_center_z" getter="get_sill_center_z">
+			Returns the sill center depth relative to the facade exterior.
+		</member>
+		<member name="sill_depth" type="float" setter="set_sill_depth" getter="get_sill_depth">
+			Returns the sill block depth.
+		</member>
+		<member name="sill_height" type="float" setter="set_sill_height" getter="get_sill_height">
+			Returns the sill block height.
+		</member>
+		<member name="sill_width_allowance" type="float" setter="set_sill_width_allowance" getter="get_sill_width_allowance">
+			Returns the total extra sill width split across both ends.
+		</member>
+		<member name="vertical_bars" type="int" setter="set_vertical_bars" getter="get_vertical_bars">
+			Returns the number of vertical lattice bars.
+		</member>
+	</members>
+</class>

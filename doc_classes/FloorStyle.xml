@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="FloorStyle" inherits="Resource">
+	<brief_description>
+		Reusable floor slab geometry settings.
+	</brief_description>
+	<members>
+		<member name="thickness" type="float" setter="set_thickness" getter="get_thickness" default="0.05">
+			Vertical size of the floor slab in metres.
+		</member>
+	</members>
+</class>

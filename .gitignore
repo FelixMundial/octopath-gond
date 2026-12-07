@@ -1,0 +1,70 @@
+# Godot auto generated files
+*.gen.*
+.godot/
+
+# Native build outputs and Godot extension metadata
+/bin/
+/project/bin/*
+!/project/bin/*.gdextension
+!/project/bin/*.gdextension.uid
+
+# Ignore scons database
+.sconsign*.dblite
+
+# Ignore custom.py
+custom.py
+
+# Ignore generated compile_commands.json
+compile_commands.json
+
+# Local documentation and generated class bindings
+/docs/
+/src/gen/
+
+# Local Godot addons
+/project/addons/*
+!/project/addons/octopath-gond/
+/project/scenes/
+
+# Agentic stuff
+AGENTS.md
+
+# Binaries
+*.o
+*.os
+*.so
+*.dylib
+*.dll
+*.a
+*.obj
+*.bc
+*.pyc
+*.dblite
+*.pdb
+*.lib
+*.config
+*.creator
+*.creator.user
+*.files
+*.includes
+*.idb
+*.exp
+
+# Other stuff
+*.log
+
+# VSCode
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+
+# Jetbrains
+.idea/
+
+# Cmake
+cmake-build*
+CMakeUserPresets.json
+
+
+# Local Apple Command Line Tools data
+xcrun_db

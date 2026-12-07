@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<class name="BuildingGenerator" inherits="RefCounted" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://raw.githubusercontent.com/godotengine/godot/master/doc/class.xsd">
+	<brief_description>
+		Creates a prototype building as a 3D node hierarchy.
+	</brief_description>
+	<description>
+		Generates a single-storey building with a foundation, floor, façades, and a pitched roof from a [BuildingProfile].
+	</description>
+	<methods>
+		<method name="generate_from_profile">
+			<return type="Node3D" />
+			<param index="0" name="profile" type="BuildingProfile" />
+			<description>
+				Returns a new, unparented [Node3D] with the generated building.
+				The recipe supplies the footprint and references a [BuildingStyle]. The selected style supplies façade, roof, opening, and palette settings.
+				The selected roof style supplies the pitch. The style's palette assigns atlas finishes to the generated surfaces.
+				Returns [code]null[/code] if the recipe is invalid or a required part cannot be built or attached.
+				Add the returned node to your scene with [method Node.add_child], or release it with [method Object.free] if you do not need it.
+			</description>
+		</method>
+		<method name="get_last_diagnostics" qualifiers="const">
+			<return type="Dictionary[]" />
+			<description>
+				Returns warnings in occurrence order followed by any fatal error from the last completed [method generate_from_profile] attempt. A clean attempt returns an empty array.
+				Each dictionary has six required string fields. [code]severity[/code] is [code]warning[/code] or [code]error[/code]. [code]code[/code] identifies the cause independently of the display text.
+				[code]component[/code] identifies the generated or proposed node relative to the building. [code]property[/code] identifies an authored input such as [code]style.facade.window.height[/code].
+				For a shared atlas or grid warning, [code]property[/code] names the first affected assignment. When more assignments share that failure, [code]related_properties[/code] is a [PackedStringArray] of the additional authored paths in palette order.
+				[code]message[/code] is ready to display and includes any failed retry and the action taken in [code]recovery[/code]. The component, property and recovery are empty when inapplicable.
+				Each generation attempt replaces the stored diagnostics. This method returns an independent copy, including its dictionaries, that callers can edit or retain across later attempts.
+			</description>
+		</method>
+		<method name="clear_material_cache">
+			<return type="void" />
+			<description>
+				Clears cached atlas images, extracted textures, artwork measurements, and materials including shutter bracket finishes.
+				The next generation creates fresh materials. Previously generated buildings retain their material references.
+			</description>
+		</method>
+	</methods>
+</class>
